@@ -1,0 +1,25 @@
+{% extends "app/base.html" %}
+{% block title %}{{ accion }} Cliente{% endblock %}
+{% block content %}
+<a href="{% url 'cliente-list' %}" class="btn btn-sm btn-outline-secondary mb-4">← Volver</a>
+<div class="card" style="max-width:480px;">
+  <div class="card-header bg-white fw-semibold">{{ accion }} cliente</div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" maxlength="25"
+               value="{{ cliente.nombre|default:'' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Cédula</label>
+        <input type="text" name="cedula" class="form-control" maxlength="10"
+               value="{{ cliente.cedula|default:'' }}" required>
+      </div>
+      <button type="submit" class="btn btn-primary">{{ accion }}</button>
+      <a href="{% url 'cliente-list' %}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

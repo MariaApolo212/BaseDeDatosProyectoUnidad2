@@ -1,0 +1,32 @@
+{% extends "app/base.html" %}
+{% block title %}Artistas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0">Artistas <span class="badge-ws ms-2">Web Service</span></h4>
+</div>
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% else %}
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>ID</th><th>Nombre artístico</th><th>Género</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for a in artistas %}
+          <tr>
+            <td><code>{{ a.id }}</code></td>
+            <td>{{ a.nombre_artistico }}</td>
+            <td>{{ a.genero }}</td>
+            <td><a href="{% url 'artista-detail' a.id %}" class="btn btn-sm btn-outline-primary">Ver detalle</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-center text-muted py-4">Sin artistas disponibles.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "app/base.html" %}
+{% block title %}{{ accion }} Factura{% endblock %}
+{% block content %}
+<a href="{% url 'factura-list' %}" class="btn btn-sm btn-outline-secondary mb-4">← Volver</a>
+<div class="card" style="max-width:480px;">
+  <div class="card-header bg-white fw-semibold">{{ accion }} factura</div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" name="fecha" class="form-control"
+               value="{{ factura.fecha|default:'' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">IVA (%)</label>
+        <input type="number" name="iva" step="0.01" class="form-control"
+               value="{{ factura.iva|default:'' }}" required>
+      </div>
+      <button type="submit" class="btn btn-primary">{{ accion }}</button>
+      <a href="{% url 'factura-list' %}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

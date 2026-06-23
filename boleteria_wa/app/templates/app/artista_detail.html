@@ -1,0 +1,12 @@
+{% extends "app/base.html" %}
+{% block title %}Detalle Artista{% endblock %}
+{% block content %}
+<a href="{% url 'artista-list' %}" class="btn btn-sm btn-outline-secondary mb-4">← Volver</a>
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% elif artista %}
+  <h4 class="mb-1">{{ artista.nombre_artistico }} <span class="badge-ws ms-2">Web Service</span></h4>
+  <p class="text-muted">Género: {{ artista.genero }}</p>
+  <p class="text-muted">ID: <code>{{ artista.id }}</code></p>
+{% endif %}
+{% endblock %}

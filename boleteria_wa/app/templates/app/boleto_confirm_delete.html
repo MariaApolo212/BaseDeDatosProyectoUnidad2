@@ -1,0 +1,28 @@
+{% extends "app/base.html" %}
+{% block title %}Anular Boleto{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;">
+  <div class="card-body">
+    <h5 class="card-title text-danger">¿Anular boleto?</h5>
+    <p>Estás por anular el <strong>Boleto #{{ boleto.numero }}</strong>:</p>
+    <ul class="mb-3">
+      <li><strong>Sector:</strong> {{ boleto.sector }}</li>
+      <li><strong>Fila:</strong> {{ boleto.fila }}</li>
+      <li><strong>Asiento:</strong> {{ boleto.asiento }}</li>
+      <li>
+        <strong>Concierto:</strong>
+        {% if concierto_nombre %}
+          {{ concierto_nombre }}
+        {% else %}
+          <span class="text-muted">{{ boleto.id_concierto|default:"—" }}</span>
+        {% endif %}
+      </li>
+    </ul>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Confirmar anulación</button>
+      <a href="{% url 'boleto-list' %}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "app/base.html" %}
+{% block title %}Boletos{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0">Boletos</h4>
+  <a href="{% url 'boleto-create' %}" class="btn btn-primary btn-sm">+ Emitir boleto</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Cliente</th>
+          <th>Factura</th>
+          <th>Concierto</th>
+          <th>Sector</th>
+          <th>Fila</th>
+          <th>Asiento</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in boletos %}
+        <tr>
+          <td>{{ b.numero }}</td>
+          <td>{{ b.id_cliente.nombre|default:"—" }}</td>
+          <td>#{{ b.id_factura.id|default:"—" }}</td>
+          <td>
+            {% if b.id_concierto %}
+              {% for c in conciertos %}
+                {% if c.id|stringformat:"s" == b.id_concierto %}
+                  {{ c.nombre }}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td>{{ b.sector }}</td>
+          <td>{{ b.fila }}</td>
+          <td>{{ b.asiento }}</td>
+          <td>
+            <a href="{% url 'boleto-edit' b.numero %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+            <a href="{% url 'boleto-delete' b.numero %}" class="btn btn-sm btn-outline-danger ms-1">Anular</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-muted py-4">Sin boletos emitidos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

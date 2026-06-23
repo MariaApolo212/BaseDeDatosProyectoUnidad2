@@ -1,0 +1,15 @@
+{% extends "app/base.html" %}
+{% block title %}Eliminar Factura{% endblock %}
+{% block content %}
+<div class="card" style="max-width:440px;">
+  <div class="card-body">
+    <h5 class="card-title text-danger">¿Eliminar factura?</h5>
+    <p>Estás por eliminar la <strong>Factura #{{ factura.id }}</strong> del {{ factura.fecha }}. Esta acción eliminará también sus boletos asociados.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+      <a href="{% url 'factura-list' %}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
